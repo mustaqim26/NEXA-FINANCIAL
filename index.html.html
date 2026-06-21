@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NEXA">
+<title>NEXA V68 PREMIUM BUILD 8 COMPLETE</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root{
+--bg:#081225;
+--card:rgba(18,28,56,.85);
+--border:rgba(255,255,255,.08);
+--accent:#6d5dfc;
+--text:#f8fafc;
+}
+*{box-sizing:border-box}
+body{
+font-family:'Segoe UI',sans-serif;
+background:radial-gradient(circle at top,#0b2a66 0%,#081225 45%,#050b18 100%);
+color:var(--text);
+margin:0;
+padding:24px;
+}
+h1{margin-bottom:20px}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+margin-bottom:20px;
+}
+.card{
+background:var(--card);
+backdrop-filter:blur(16px);
+border:1px solid var(--border);
+padding:24px;
+border-radius:24px;
+box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+button{
+background:linear-gradient(135deg,#4f46e5,#7c3aed);
+color:white;border:none;
+padding:12px 18px;border-radius:14px;cursor:pointer;
+}
+input,select{
+width:100%;
+padding:12px;
+border-radius:14px;
+border:1px solid var(--border);
+background:#111c36;color:white;
+margin-top:8px;
+}
+#historyBox{max-height:250px;overflow:auto;margin-top:10px}
+canvas{max-height:320px}
+
+.hero{margin-bottom:24px}
+.hero h1{font-size:52px;margin:0}
+.hero p{opacity:.8}
+.card h3{margin-top:0}
+.grid:first-of-type .card{min-height:220px}
+#saldoText{font-size:48px}
+button:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.card:hover{transform:translateY(-3px);transition:.25s}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.report-card{min-height:220px}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(4,minmax(250px,1fr));
+gap:20px;
+align-items:stretch;
+margin-bottom:20px;
+}
+.card{
+overflow:hidden;
+min-height:180px;
+}
+#saldoText{
+font-size:clamp(32px,3vw,52px);
+line-height:1.15;
+word-break:break-word;
+overflow-wrap:anywhere;
+}
+.actions{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+.actions button:last-child{
+grid-column:1 / span 2;
+}
+@media(max-width:1200px){
+.grid{grid-template-columns:repeat(2,minmax(250px,1fr));}
+}
+@media(max-width:700px){
+.grid{grid-template-columns:1fr;}
+}
+
+
+/* BUILD 9 LAYOUT FIX */
+.grid:nth-of-type(2){
+    grid-template-columns:repeat(3,minmax(280px,1fr));
+    gap:28px;
+    margin-top:28px;
+}
+.grid:nth-of-type(2) .card{
+    min-height:260px;
+}
+
+.card{
+    margin-bottom:10px;
+}
+
+#historyBox{
+    min-height:120px;
+}
+
+.card h3{
+    margin-bottom:20px;
+}
+
+#year{
+    margin-bottom:16px;
+}
+
+@media(max-width:1200px){
+.grid:nth-of-type(2){
+    grid-template-columns:1fr;
+}
+}
+
+
+/* BUILD 9 AURORA PRO */
+body{max-width:1600px;margin:auto;padding:30px}
+.hero{margin-bottom:35px}
+.hero h1{font-size:64px;font-weight:800}
+.hero p{font-size:22px}
+
+.grid:first-of-type{
+grid-template-columns:1.2fr 1.2fr 1fr 0.9fr;
+align-items:stretch;
+}
+
+.grid:first-of-type .card{
+min-height:260px;
+}
+
+.card{
+transition:.25s ease;
+}
+
+.card:hover{
+transform:translateY(-6px);
+box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+
+#historyBox{
+min-height:180px;
+max-height:280px;
+padding-top:10px;
+}
+
+.history-analytics{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:24px;
+margin-top:24px;
+}
+
+.analytics-card{
+min-height:420px;
+}
+
+.grid:nth-of-type(2){
+margin-top:30px;
+grid-template-columns:repeat(3,1fr);
+gap:24px;
+}
+
+.grid:nth-of-type(2) .card{
+min-height:240px;
+}
+
+.export-card{
+display:flex;
+justify-content:flex-end;
+}
+
+@media(max-width:1100px){
+.grid:first-of-type,
+.grid:nth-of-type(2),
+.history-analytics{
+grid-template-columns:1fr;
+}
+}
+
+</style>
+
+
+<style>
+/* BUILD 17 DESIGN OVERHAUL */
+body::before{
+content:'';
+position:fixed;
+inset:-20%;
+background:
+radial-gradient(circle at 20% 20%,rgba(109,93,252,.25),transparent 25%),
+radial-gradient(circle at 80% 30%,rgba(0,212,255,.18),transparent 25%),
+radial-gradient(circle at 50% 80%,rgba(168,85,247,.18),transparent 25%);
+pointer-events:none;
+filter:blur(60px);
+animation:aurora 12s linear infinite;
+}
+@keyframes aurora{
+0%{transform:translateX(0)}
+50%{transform:translateX(30px)}
+100%{transform:translateX(0)}
+}
+.card{
+background:rgba(18,28,56,.72)!important;
+backdrop-filter:blur(24px)!important;
+border:1px solid rgba(255,255,255,.12)!important;
+box-shadow:0 10px 40px rgba(0,0,0,.35)!important;
+}
+#financialProGrid .card{
+border-top:3px solid #6d5dfc!important;
+}
+#walletGrid .card:nth-child(1){border-top:3px solid #22c55e!important;}
+#walletGrid .card:nth-child(2){border-top:3px solid #3b82f6!important;}
+#walletGrid .card:nth-child(3){border-top:3px solid #a855f7!important;}
+button{
+font-weight:700;
+box-shadow:0 6px 18px rgba(109,93,252,.35);
+}
+table{
+width:100%;
+border-collapse:collapse;
+}
+thead{
+position:sticky;
+top:0;
+background:#101a35;
+}
+tbody tr:nth-child(even){
+background:rgba(255,255,255,.03);
+}
+tbody tr:hover{
+background:rgba(109,93,252,.08);
+}
+.hero h1{
+background:linear-gradient(90deg,#fff,#a5b4fc,#67e8f9);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+</style>
+
+
+<style>
+.aura-particle{
+position:fixed;
+width:8px;height:8px;
+border-radius:50%;
+background:rgba(255,255,255,.7);
+box-shadow:0 0 20px rgba(255,255,255,.8);
+pointer-events:none;
+animation:floatAura 18s linear infinite;
+}
+@keyframes floatAura{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-120px)}
+}
+</style>
+
+
+<style>
+/* BUILD 19 IMMERSIVE UI */
+.ticker-bar{
+position:sticky;top:0;z-index:999;
+overflow:hidden;
+padding:10px 0;
+margin-bottom:15px;
+border-radius:16px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+}
+.ticker-track{
+white-space:nowrap;
+display:inline-block;
+animation:tickerMove 25s linear infinite;
+}
+@keyframes tickerMove{
+from{transform:translateX(100%)}
+to{transform:translateX(-100%)}
+}
+.glass-orb{
+position:fixed;border-radius:50%;
+filter:blur(6px);
+pointer-events:none;
+opacity:.18;
+animation:orbFloat 18s ease-in-out infinite;
+}
+@keyframes orbFloat{
+50%{transform:translateY(-40px) translateX(20px)}
+}
+.status-dock{
+position:fixed;
+right:20px;bottom:20px;
+padding:14px;border-radius:16px;
+background:rgba(0,0,0,.35);
+backdrop-filter:blur(15px);
+z-index:999;
+font-size:12px;
+}
+.kpi-glow-green{animation:greenFlash 1s;}
+.kpi-glow-red{animation:redFlash 1s;}
+@keyframes greenFlash{50%{box-shadow:0 0 35px rgba(34,197,94,.9)}}
+@keyframes redFlash{50%{box-shadow:0 0 35px rgba(239,68,68,.9)}}
+</style>
+
+
+<style>
+/* BUILD 20 ULTIMATE UI */
+
+.sidebar-nexa{
+position:fixed;
+left:20px;
+top:50%;
+transform:translateY(-50%);
+display:flex;
+flex-direction:column;
+gap:12px;
+background:rgba(15,23,42,.35);
+backdrop-filter:blur(18px);
+padding:12px;
+border-radius:40px;
+z-index:1000;
+width:auto;
+}
+.sidebar-nexa div{
+width:60px;
+height:60px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:50%;
+background:rgba(255,255,255,.06);
+font-size:26px;
+cursor:pointer;
+transition:.3s;
+}
+.sidebar-nexa div:hover{
+transform:scale(1.12);
+box-shadow:0 0 25px rgba(109,93,252,.8);
+}
+.sidebar-nexa div span{display:none;}
+
+.goal-ring{
+width:140px;height:140px;border-radius:50%;
+background:conic-gradient(#6d5dfc var(--goal,0%), rgba(255,255,255,.08) 0);
+display:flex;align-items:center;justify-content:center;
+margin:auto;
+}
+.goal-ring span{
+width:105px;height:105px;border-radius:50%;
+background:#0b1222;display:flex;align-items:center;justify-content:center;
+font-size:24px;font-weight:bold;
+}
+.wave-header{
+position:absolute;inset:0;overflow:hidden;pointer-events:none;
+}
+.wave-header::before{
+content:'';position:absolute;width:200%;height:200px;
+background:linear-gradient(90deg,transparent,#6d5dfc55,transparent);
+animation:wave 8s linear infinite;
+}
+@keyframes wave{from{transform:translateX(-50%)}to{transform:translateX(50%)}}
+.loading-screen{
+position:fixed;inset:0;background:#050b18;
+display:flex;flex-direction:column;justify-content:center;align-items:center;
+z-index:10000;color:white;
+animation:hideLoader .8s ease 2.2s forwards;
+}
+@keyframes hideLoader{to{opacity:0;visibility:hidden}}
+</style>
+
+<style>
+/* BUILD 21 MOBILE RESPONSIVE PRO */
+@media (max-width:768px){
+
+html,body{
+width:100%;
+overflow-x:hidden !important;
+}
+
+body{
+padding:12px !important;
+}
+
+.hero h1{
+font-size:32px !important;
+line-height:1.15;
+}
+
+.hero p{
+font-size:14px !important;
+}
+
+.grid,
+#financialProGrid,
+#analyticsProGrid,
+#walletGrid,
+.history-analytics{
+grid-template-columns:1fr !important;
+}
+
+.card{
+min-height:auto !important;
+padding:16px !important;
+}
+
+#saldoText{
+font-size:28px !important;
+}
+
+.sidebar-nexa{
+left:50% !important;
+bottom:12px !important;
+top:auto !important;
+transform:translateX(-50%) !important;
+flex-direction:row !important;
+border-radius:50px !important;
+padding:10px !important;
+}
+
+.sidebar-nexa div{
+width:48px !important;
+height:48px !important;
+font-size:22px !important;
+}
+
+.status-dock{
+display:none !important;
+}
+
+.glass-orb{
+transform:scale(.45);
+opacity:.08 !important;
+}
+
+table{
+min-width:700px;
+}
+
+.transaction-wrapper,
+div[style*="overflow:auto"]{
+overflow-x:auto !important;
+}
+
+.ticker-bar{
+font-size:12px;
+}
+
+input,select,button{
+font-size:16px !important;
+}
+
+.loading-screen h1{
+font-size:36px;
+}
+}
+</style>
+
+</head>
+<body>
+<div class="loading-screen">
+<h1>NEXA</h1>
+<p>Financial Intelligence</p>
+<p>Loading...</p>
+</div>
+
+<div class="sidebar-nexa">
+<div title="Dashboard">🏠</div>
+<div title="Wallet">🏦</div>
+<div title="Analytics">📊</div>
+<div title="Reports">📑</div>
+<div title="Settings">⚙️</div>
+</div>
+
+
+
+<div class="ticker-bar">
+<div class="ticker-track" id="tickerTrack">
+💰 NEXA Financial Intelligence • 📈 Analytics Active • 🏦 Multi Wallet Ready • 🎯 Goal Tracking Online • 🚀 Aurora Mode Enabled
+</div>
+</div>
+
+<div class="glass-orb" style="width:220px;height:220px;background:#6d5dfc;left:5%;top:20%"></div>
+<div class="glass-orb" style="width:180px;height:180px;background:#00d4ff;right:10%;top:30%"></div>
+<div class="glass-orb" style="width:260px;height:260px;background:#a855f7;left:40%;bottom:10%"></div>
+
+<div class="status-dock">
+🟢 SYSTEM ONLINE<br>
+🟢 WALLET READY<br>
+🟢 ANALYTICS READY<br>
+🟢 STORAGE OK
+</div>
+
+<div id="achievementPopup" style="position:fixed;top:20px;right:20px;padding:16px 22px;border-radius:16px;background:rgba(109,93,252,.9);display:none;z-index:9999">
+🏆 Achievement Unlocked
+</div>
+
+<div style="display:flex;gap:20px;margin-bottom:18px;flex-wrap:wrap">
+<div class="card" style="padding:10px 16px;min-height:auto">🟢 System Active</div>
+<div class="card" style="padding:10px 16px;min-height:auto">💰 Wallet Connected</div>
+<div class="card" style="padding:10px 16px;min-height:auto">📊 Analytics Ready</div>
+</div>
+
+<div class="hero">
+
+<h1>🚀 NEXA V68 PREMIUM AURORA</h1>
+<p>Dashboard keuangan modern dengan tampilan Aurora.</p>
+</div>
+
+
+<div class="grid" id="financialProGrid">
+<div class="card"><h3>📊 Total Income</h3><h2 id="totalIncomeCard">Rp 0</h2></div>
+<div class="card"><h3>📉 Total Expense</h3><h2 id="totalExpenseCard">Rp 0</h2></div>
+<div class="card"><h3>💰 Savings Rate</h3><h2 id="savingsRateCard">0%</h2></div>
+<div class="card"><h3>📈 Net Profit</h3><h2 id="netProfitCard">Rp 0</h2></div>
+</div>
+
+<div class="card">
+<h3>🏆 Achievement System</h3>
+<p id="achievementStatus">Belum ada achievement</p>
+</div>
+
+<div class="grid">
+<div class="card"><h3>💰 Saldo</h3><h2 id="saldoText">Rp 0</h2></div>
+<div class="card"><h3>⚡ Quick Actions</h3><input id="txName" placeholder="Nama transaksi"><select id="txCategory"><option>Makanan</option><option>Transport</option><option>Tagihan</option><option>Gaji</option><option>Investasi</option><option>Lainnya</option></select><div class="actions"><button onclick="topup()">Top Up</button><button onclick="income()">Income</button><button onclick="expense()">Expense</button><button onclick="resetSaldo()">Reset</button></div></div>
+<div class="card">
+<h3>🎯 Goal</h3>
+<input id="goal" placeholder="Target">
+<button onclick="saveGoal()">Simpan</button>
+<div style="margin-top:12px;background:#111c36;border-radius:12px;height:12px">
+<div id="goalBar" style="height:12px;width:0%;background:#6d5dfc;border-radius:12px"></div>
+</div>
+<div class="goal-ring" id="goalRing"><span id="goalRingText">0%</span></div>
+<p id="goalStatus">Belum ada target</p>
+</div>
+<div class="card">
+<h3>🌙 Theme</h3>
+<button onclick="toggleTheme()">Toggle Theme</button>
+</div>
+</div>
+
+
+<div class="grid" id="analyticsProGrid">
+<div class="card"><h3>📊 Average Income</h3><h2 id="avgIncome">Rp 0</h2></div>
+<div class="card"><h3>📉 Average Expense</h3><h2 id="avgExpense">Rp 0</h2></div>
+<div class="card"><h3>🚀 Largest Income</h3><h2 id="largestIncome">Rp 0</h2></div>
+<div class="card"><h3>⚠️ Largest Expense</h3><h2 id="largestExpense">Rp 0</h2></div>
+</div>
+
+<div class="card">
+<h3>🏆 Top 5 Pengeluaran Terbesar</h3>
+<div id="topExpenseList"></div>
+</div>
+
+<div class="history-analytics">
+<div class="card">
+<h3>📋 History</h3>
+<input id="search" placeholder="Cari transaksi..." oninput="renderHistory()">
+<div id="historyBox"></div>
+</div>
+
+<div class="card analytics-card">
+<h3>📊 Analytics</h3>
+<canvas id="chart"></canvas>
+</div>
+</div>
+
+<div class="grid">
+<div class="card"><h3>📅 Weekly Report</h3><p id="weeklyReport"></p></div>
+<div class="card"><h3>🗓️ Monthly Report</h3><p id="monthlyReport"></p></div>
+<div class="card"><h3>📆 Yearly Report</h3><select id="year"></select><p id="yearlyReport"></p></div>
+</div>
+
+
+<div class="card">
+<h3>🧾 Transaction Engine</h3>
+<input id="txFilter" placeholder="Cari transaksi..." oninput="renderTransactions()"><select id="dateFilter" onchange="renderTransactions();render();"><option value="all">Semua</option><option value="day">Hari Ini</option><option value="week">Minggu Ini</option><option value="month">Bulan Ini</option></select>
+<div style="overflow:auto;margin-top:12px">
+<table style="width:100%;border-collapse:collapse">
+<thead>
+<tr><th>Tanggal</th><th>Tipe</th><th>Nominal</th><th>Aksi</th></tr>
+</thead>
+<tbody id="txRows"></tbody>
+</table>
+</div>
+</div>
+
+
+<div class="card">
+<h3>💾 Data Manager</h3>
+<button onclick="backupJSON()">Backup JSON</button>
+<input type="file" id="importFile" onchange="importJSON(event)">
+<button onclick="restoreData()">Restore Default</button>
+</div>
+
+
+<div class="grid" id="walletGrid">
+<div class="card"><h3>💵 Cash</h3><h2 id="cashBalance">Rp 0</h2></div>
+<div class="card"><h3>🏦 Bank</h3><h2 id="bankBalance">Rp 0</h2></div>
+<div class="card"><h3>📱 E-Wallet</h3><h2 id="ewalletBalance">Rp 0</h2></div>
+</div>
+
+<div class="card">
+<h3>🔄 Transfer Antar Wallet</h3>
+<select id="fromWallet"><option>Cash</option><option>Bank</option><option>E-Wallet</option></select>
+<select id="toWallet"><option>Bank</option><option>Cash</option><option>E-Wallet</option></select>
+<button onclick="transferWallet()">Transfer</button>
+</div>
+<div class="card">
+<h3>🏦 Wallet Manager</h3>
+<select id="walletType">
+<option>Cash</option>
+<option>Bank</option>
+<option>E-Wallet</option>
+</select>
+<p id="walletInfo">Wallet Aktif: Cash</p>
+</div>
+
+<div class="card">
+<h3>📄 Export PDF</h3>
+<button onclick="exportPDF()">Export PDF</button>
+</div>
+
+
+<div class="card">
+<h3>🛡️ System Health</h3>
+<div id="healthStatus">
+🟢 Storage OK<br>
+🟢 Wallet Engine OK<br>
+🟢 Analytics OK<br>
+🟢 Transaction Engine OK
+</div>
+<div id="saveIndicator" style="margin-top:10px">✅ Saved</div>
+</div>
+<div class="card export-card"><button onclick="exportCSV()">💾 Export CSV</button></div>
+
+<script>
+let saldo=Number(localStorage.getItem('nexa_saldo')||0);
+let history=JSON.parse(localStorage.getItem('nexa_history')||'[]');
+let transactions=JSON.parse(localStorage.getItem('nexa_transactions')||'[]');
+let incomeTotal=0;
+let expenseTotal=0;
+
+function render(){
+ saldoText.innerText='Rp '+saldo.toLocaleString('id-ID');
+ localStorage.setItem('nexa_saldo',saldo);
+ localStorage.setItem('nexa_history',JSON.stringify(history));
+ renderHistory();
+ updateReports();
+}
+
+function renderHistory(){
+ const key=(search.value||'').toLowerCase();
+ historyBox.innerHTML=transactions
+ .filter(t=>JSON.stringify(t).toLowerCase().includes(key))
+ .map(t=>`<div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)">
+ <b>${t.type}</b> - Rp ${Number(t.amount).toLocaleString('id-ID')}<br>
+ <small>${t.date}</small>
+ </div>`).join('');
+}
+
+function addHist(t){render();}
+function addTransaction(type,amount){
+ const tx={date:new Date().toLocaleString('id-ID'),type,amount};
+ transactions.unshift(tx);
+ localStorage.setItem('nexa_transactions',JSON.stringify(transactions));
+}
+
+function resetSaldo(){
+ if(!confirm('Reset seluruh saldo dan transaksi ke 0?')) return;
+ transactions=[];
+ history=[];
+ saldo=0;
+ localStorage.removeItem('nexa_transactions');
+ localStorage.removeItem('nexa_history');
+ localStorage.setItem('nexa_saldo','0');
+ render();
+ updateChart();
+ renderTransactions();
+}
+
+function topup(){let n=parseInt(prompt('Top Up')||0);if(n){saldo+=n;addTransaction('TopUp',n);addHist('💳 Top Up Rp '+n.toLocaleString('id-ID'));updateChart();}}
+function income(){let n=parseInt(prompt('Income')||0);if(n){saldo+=n;addTransaction('Income',n);addHist('📈 Income Rp '+n.toLocaleString('id-ID'));updateChart();}}
+function expense(){let n=parseInt(prompt('Expense')||0);if(n){saldo-=n;addTransaction('Expense',n);addHist('📉 Expense Rp '+n.toLocaleString('id-ID'));updateChart();}}
+function saveGoal(){localStorage.setItem('nexa_goal',goal.value);updateGoal();}
+
+function updateReports(){
+ weeklyReport.innerText='Transaksi minggu ini: '+history.length;
+ monthlyReport.innerText='Saldo saat ini: Rp '+saldo.toLocaleString('id-ID');
+ yearlyReport.innerText='Tahun '+year.value+' | Saldo Rp '+saldo.toLocaleString('id-ID');
+}
+
+for(let y=2026;y<=2040;y++){let o=document.createElement('option');o.textContent=y;year.appendChild(o);}
+year.onchange=updateReports;
+
+function toggleTheme(){
+ document.body.style.background=document.body.style.background==='white'?'#090f1f':'white';
+ document.body.style.color=document.body.style.color==='black'?'white':'black';
+}
+
+function exportCSV(){
+ let csv='Tanggal,Tipe,Nominal\n';
+ transactions.forEach(t=>csv+=`${t.date},${t.type},${t.amount}\n`);
+ let a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+ a.download='NEXA_Report.csv';
+ a.click();
+}
+
+
+function updateGoal(){
+ const target=Number(localStorage.getItem('nexa_goal')||0);
+ if(!target) return;
+ const pct=Math.min(100,Math.round((Math.max(0,saldo)/target)*100));
+ goalBar.style.width=pct+'%';
+ goalStatus.innerText='Progress '+pct+'% | Target Rp '+target.toLocaleString('id-ID');
+}
+
+function updateReports(){
+ let income=0,expense=0;
+ transactions.forEach(t=>{
+   if(t.type==='Income') income+=t.amount;
+   if(t.type==='Expense') expense+=t.amount;
+ });
+ weeklyReport.innerText='Income: Rp '+income.toLocaleString('id-ID')+' | Expense: Rp '+expense.toLocaleString('id-ID');
+ monthlyReport.innerText='Net: Rp '+(income-expense).toLocaleString('id-ID');
+ yearlyReport.innerText='Tahun '+year.value+' | Income Rp '+income.toLocaleString('id-ID')+' | Expense Rp '+expense.toLocaleString('id-ID');
+ updateGoal();
+}
+
+let chartObj;
+function updateChart(){
+ let income=0,expense=0;
+ transactions.forEach(t=>{
+   if(t.type==='Income') income+=t.amount;
+   if(t.type==='Expense') expense+=t.amount;
+ });
+ if(chartObj) chartObj.destroy();
+ chartObj=new Chart(document.getElementById('chart'),{
+  type:'bar',
+  data:{
+   labels:['Income','Expense','Saldo'],
+   datasets:[{label:'Financial',data:[income,expense,saldo]}]
+  }
+ });
+}
+
+
+function renderTransactions(){
+ const key=(document.getElementById('txFilter')?.value||'').toLowerCase();
+ const rows=document.getElementById('txRows');
+ if(!rows) return;
+ rows.innerHTML=transactions
+ .filter(t=>JSON.stringify(t).toLowerCase().includes(key))
+ .map(t=>`<tr>
+ <td>${t.date}</td>
+ <td>${t.type}</td>
+ <td>Rp ${Number(t.amount).toLocaleString('id-ID')}</td>
+ <td><button onclick="deleteTx(${transactions.indexOf(t)})">Hapus</button></td>
+ </tr>`).join('');
+}
+
+
+function deleteTx(idx){
+ const tx=transactions[idx];
+ if(!tx) return;
+ if(tx.type==='Income' || tx.type==='TopUp') saldo-=tx.amount;
+ if(tx.type==='Expense') saldo+=tx.amount;
+ transactions.splice(idx,1);
+ localStorage.setItem('nexa_transactions',JSON.stringify(transactions));
+ render();updateChart();renderTransactions();
+}
+
+
+function calcSaldo(){
+ let s=0;
+ transactions.forEach(t=>{
+   if(t.type==='Income'||t.type==='TopUp') s+=Number(t.amount);
+   if(t.type==='Expense') s-=Number(t.amount);
+ });
+ saldo=s; return s;
+}
+
+function editTx(idx){
+ const tx=transactions[idx]; if(!tx) return;
+ const n=parseInt(prompt('Nominal baru',tx.amount)||tx.amount);
+ tx.amount=n;
+ localStorage.setItem('nexa_transactions',JSON.stringify(transactions));
+ render();updateChart();renderTransactions();
+}
+
+function filteredTransactions(){
+ const mode=document.getElementById('dateFilter')?.value||'all';
+ const now=new Date();
+ return transactions.filter(t=>{
+   if(mode==='all') return true;
+   const d=new Date(t.isoDate||Date.now());
+   const diff=(now-d)/(1000*60*60*24);
+   if(mode==='day') return diff<1;
+   if(mode==='week') return diff<7;
+   if(mode==='month') return d.getMonth()===now.getMonth() && d.getFullYear()===now.getFullYear();
+   return true;
+ });
+}
+
+/* removed legacy alias oldAddTransaction */
+addTransaction=function(type,amount){
+ transactions.unshift({
+   id:Date.now(),
+   isoDate:new Date().toISOString(),
+   date:new Date().toLocaleString('id-ID'),
+   type,amount
+ });
+ localStorage.setItem('nexa_transactions',JSON.stringify(transactions));
+}
+
+renderTransactions=function(){
+ const key=(document.getElementById('txFilter')?.value||'').toLowerCase();
+ const rows=document.getElementById('txRows');
+ rows.innerHTML=filteredTransactions()
+ .filter(t=>JSON.stringify(t).toLowerCase().includes(key))
+ .map((t)=>`<tr>
+ <td>${t.date}</td>
+ <td>${t.type}</td>
+ <td>Rp ${Number(t.amount).toLocaleString('id-ID')}</td>
+ <td><button onclick="editTx(${transactions.indexOf(t)})">Edit</button><button onclick="deleteTx(${transactions.indexOf(t)})">Hapus</button></td>
+ </tr>`).join('');
+}
+
+const oldRender=render;
+render=function(){
+ calcSaldo();
+ saldoText.innerText='Rp '+saldo.toLocaleString('id-ID');
+ renderHistory();
+ updateReports();
+}
+
+updateReports=function(){
+ const data=filteredTransactions();
+ let income=0,expense=0;
+ data.forEach(t=>{
+  if(t.type==='Income') income+=+t.amount;
+  if(t.type==='Expense') expense+=+t.amount;
+ });
+ weeklyReport.innerText='Income Rp '+income.toLocaleString('id-ID')+' | Expense Rp '+expense.toLocaleString('id-ID');
+ monthlyReport.innerText='Net Rp '+(income-expense).toLocaleString('id-ID');
+ yearlyReport.innerText='Tahun '+year.value+' | Income Rp '+income.toLocaleString('id-ID');
+}
+
+updateChart=function(){
+ let months=Array(12).fill(0);
+ filteredTransactions().forEach(t=>{
+   const d=new Date(t.isoDate||Date.now());
+   let val=(t.type==='Expense'?-1:1)*Number(t.amount);
+   months[d.getMonth()]+=val;
+ });
+ if(chartObj) chartObj.destroy();
+ chartObj=new Chart(document.getElementById('chart'),{
+  type:'line',
+  data:{labels:['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],
+  datasets:[{label:'Cash Flow',data:months}]}
+ });
+}
+
+
+function updateFinancialPro(){
+ let income=0, expense=0;
+ transactions.forEach(t=>{
+   if(t.type==='Income' || t.type==='TopUp') income += Number(t.amount||0);
+   if(t.type==='Expense') expense += Number(t.amount||0);
+ });
+
+ const net = income-expense;
+ const rate = income>0 ? Math.round((net/income)*100) : 0;
+
+ const ti=document.getElementById('totalIncomeCard');
+ const te=document.getElementById('totalExpenseCard');
+ const sr=document.getElementById('savingsRateCard');
+ const np=document.getElementById('netProfitCard');
+
+ if(ti) ti.innerText='Rp '+income.toLocaleString('id-ID');
+ if(te) te.innerText='Rp '+expense.toLocaleString('id-ID');
+ if(sr) sr.innerText=rate+'%';
+ if(np) np.innerText='Rp '+net.toLocaleString('id-ID');
+
+ const target=Number(localStorage.getItem('nexa_goal')||0);
+ let goalText='Belum Mulai';
+ if(target>0){
+    if(saldo>=target) goalText='Tercapai 🎉';
+    else if(saldo>0) goalText='Progress 🚀';
+ }
+ if(document.getElementById('goalStatus')){
+    document.getElementById('goalStatus').innerText=goalText+' | Saldo Rp '+saldo.toLocaleString('id-ID');
+ }
+
+ let achievement='Belum ada achievement';
+ if(net>=1000000) achievement='🏆 Profit 1 Juta';
+ if(net>=5000000) achievement='🥇 Profit 5 Juta';
+ if(income>=10000000) achievement='💎 Income 10 Juta';
+ const ach=document.getElementById('achievementStatus');
+ if(ach) ach.innerText=achievement;
+}
+
+const oldRenderFinancial = render;
+render = function(){
+  oldRenderFinancial();
+  updateFinancialPro();
+}
+
+
+function updateAnalyticsPro(){
+ const incomes=transactions.filter(t=>t.type==='Income').map(t=>+t.amount);
+ const expenses=transactions.filter(t=>t.type==='Expense').map(t=>+t.amount);
+
+ const avgI=incomes.length?Math.round(incomes.reduce((a,b)=>a+b,0)/incomes.length):0;
+ const avgE=expenses.length?Math.round(expenses.reduce((a,b)=>a+b,0)/expenses.length):0;
+ const maxI=incomes.length?Math.max(...incomes):0;
+ const maxE=expenses.length?Math.max(...expenses):0;
+
+ if(avgIncome) avgIncome.innerText='Rp '+avgI.toLocaleString('id-ID');
+ if(avgExpense) avgExpense.innerText='Rp '+avgE.toLocaleString('id-ID');
+ if(largestIncome) largestIncome.innerText='Rp '+maxI.toLocaleString('id-ID');
+ if(largestExpense) largestExpense.innerText='Rp '+maxE.toLocaleString('id-ID');
+
+ const top5=expenses.sort((a,b)=>b-a).slice(0,5);
+ if(topExpenseList){
+   topExpenseList.innerHTML=top5.map((v,i)=>`${i+1}. Rp ${v.toLocaleString('id-ID')}`).join('<br>') || 'Belum ada data';
+ }
+}
+
+const oldUpdateChart = updateChart;
+updateChart = function(){
+ oldUpdateChart();
+
+ let incomeMonth=Array(12).fill(0);
+ let expenseMonth=Array(12).fill(0);
+
+ transactions.forEach(t=>{
+   const d=new Date(t.isoDate||Date.now());
+   const m=d.getMonth();
+   if(t.type==='Income') incomeMonth[m]+=Number(t.amount);
+   if(t.type==='Expense') expenseMonth[m]+=Number(t.amount);
+ });
+
+ updateAnalyticsPro();
+
+ weeklyReport.innerHTML += '<br>📅 Weekly Analytics Active';
+ monthlyReport.innerHTML += '<br>🗓️ Monthly Analytics Active';
+ yearlyReport.innerHTML += '<br>📆 Yearly Analytics Active';
+}
+
+const oldRenderBuild14 = render;
+render=function(){
+ oldRenderBuild14();
+ updateAnalyticsPro();
+}
+
+
+function backupJSON(){
+ const data=JSON.stringify(transactions,null,2);
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+ a.download='NEXA_Backup.json';
+ a.click();
+}
+
+function importJSON(e){
+ const file=e.target.files[0];
+ if(!file) return;
+ const r=new FileReader();
+ r.onload=function(){
+   transactions=JSON.parse(r.result);
+   localStorage.setItem('nexa_transactions',JSON.stringify(transactions));
+   render();updateChart();renderTransactions();
+ };
+ r.readAsText(file);
+}
+
+function restoreData(){
+ if(!confirm('Restore data kosong?')) return;
+ transactions=[];
+ localStorage.removeItem('nexa_transactions');
+ render();updateChart();renderTransactions();
+}
+
+document.addEventListener('change',function(e){
+ if(e.target.id==='walletType'){
+   walletInfo.innerText='Wallet Aktif: '+e.target.value;
+ }
+});
+
+function exportPDF(){
+ window.print();
+}
+
+
+let wallets=JSON.parse(localStorage.getItem('nexa_wallets')||'{"Cash":0,"Bank":0,"E-Wallet":0}');
+
+function updateWalletUI(){
+ cashBalance.innerText='Rp '+(wallets["Cash"]||0).toLocaleString('id-ID');
+ bankBalance.innerText='Rp '+(wallets["Bank"]||0).toLocaleString('id-ID');
+ ewalletBalance.innerText='Rp '+(wallets["E-Wallet"]||0).toLocaleString('id-ID');
+ localStorage.setItem('nexa_wallets',JSON.stringify(wallets));
+}
+
+function transferWallet(){
+ const from=fromWallet.value;
+ const to=toWallet.value;
+ const amt=parseInt(prompt('Nominal transfer')||0);
+ if(!amt || from===to) return;
+ if((wallets[from]||0)<amt){alert('Saldo tidak cukup');return;}
+ wallets[from]-=amt;
+ wallets[to]+=amt;
+ updateWalletUI();
+}
+
+/* removed legacy alias oldAddTxWallet */
+addTransaction=function(type,amount){
+ const wallet=(document.getElementById('walletType')?.value)||'Cash';
+ transactions.unshift({
+   id:Date.now(),
+   isoDate:new Date().toISOString(),
+   date:new Date().toLocaleString('id-ID'),
+   wallet:wallet,
+   type:type,
+   amount:amount
+ });
+ if(type==='Income'||type==='TopUp') wallets[wallet]=(wallets[wallet]||0)+amount;
+ if(type==='Expense') wallets[wallet]=(wallets[wallet]||0)-amount;
+ updateWalletUI();
+ localStorage.setItem('nexa_transactions',JSON.stringify(transactions));
+}
+
+const oldFilteredTransactions=filteredTransactions;
+filteredTransactions=function(){
+ const base=oldFilteredTransactions();
+ const wallet=(document.getElementById('walletType')?.value)||'Cash';
+ return base.filter(t=>!t.wallet || t.wallet===wallet);
+}
+
+
+document.getElementById('walletType')?.addEventListener('change',()=>{
+ renderTransactions();
+ renderHistory();
+ updateChart();
+});
+
+const oldTransferWallet=transferWallet;
+transferWallet=function(){
+ const from=fromWallet.value;
+ const to=toWallet.value;
+ const amt=parseInt(prompt('Nominal transfer')||0);
+ if(!amt || from===to) return;
+ if((wallets[from]||0)<amt){alert('Saldo tidak cukup');return;}
+
+ wallets[from]-=amt;
+ wallets[to]+=amt;
+
+ transactions.unshift({
+   id:Date.now(),
+   isoDate:new Date().toISOString(),
+   date:new Date().toLocaleString('id-ID'),
+   type:'Transfer',
+   amount:amt,
+   wallet:from,
+   targetWallet:to
+ });
+
+ localStorage.setItem('nexa_transactions',JSON.stringify(transactions));
+ updateWalletUI();
+ renderTransactions();
+ renderHistory();
+ updateChart();
+}
+
+const oldUpdateWalletUI=updateWalletUI;
+updateWalletUI=function(){
+ oldUpdateWalletUI();
+
+ let cash=0,bank=0,ewallet=0;
+ transactions.forEach(t=>{
+   if(t.wallet==='Cash') cash=wallets['Cash'];
+   if(t.wallet==='Bank') bank=wallets['Bank'];
+   if(t.wallet==='E-Wallet') ewallet=wallets['E-Wallet'];
+ });
+
+ cashBalance.innerText='Rp '+cash.toLocaleString('id-ID');
+ bankBalance.innerText='Rp '+bank.toLocaleString('id-ID');
+ ewalletBalance.innerText='Rp '+ewallet.toLocaleString('id-ID');
+}
+
+updateWalletUI();
+render();
+updateChart();
+renderTransactions();
+
+
+/* old chart removed by BUILD 27 */
+for(let i=0;i<20;i++){
+ const p=document.createElement('div');
+ p.className='aura-particle';
+ p.style.left=(Math.random()*100)+'vw';
+ p.style.animationDuration=(10+Math.random()*15)+'s';
+ p.style.opacity=Math.random();
+ document.body.appendChild(p);
+}
+
+function animateSaldo(){
+ const target=saldo;
+ let current=0;
+ const step=Math.max(1,Math.ceil(target/60));
+ const timer=setInterval(()=>{
+   current+=step;
+   if(current>=target){
+      current=target;
+      clearInterval(timer);
+   }
+   if(document.getElementById('saldoText'))
+      saldoText.innerText='Rp '+current.toLocaleString('id-ID');
+ },16);
+}
+
+const oldUpdateFinancialProAura=updateFinancialPro;
+updateFinancialPro=function(){
+ oldUpdateFinancialProAura();
+
+ let income=0,expense=0;
+ transactions.forEach(t=>{
+   if(t.type==='Income'||t.type==='TopUp') income+=Number(t.amount||0);
+   if(t.type==='Expense') expense+=Number(t.amount||0);
+ });
+
+ const net=income-expense;
+ if(net>=1000000){
+   const pop=document.getElementById('achievementPopup');
+   pop.style.display='block';
+   setTimeout(()=>pop.style.display='none',3000);
+ }
+ animateSaldo();
+}
+
+
+function updateTicker(){
+ let income=0,expense=0;
+ transactions.forEach(t=>{
+   if(t.type==='Income'||t.type==='TopUp') income+=Number(t.amount||0);
+   if(t.type==='Expense') expense+=Number(t.amount||0);
+ });
+ const net=income-expense;
+ const goal=Number(localStorage.getItem('nexa_goal')||0);
+ const pct=goal?Math.min(100,Math.round((saldo/goal)*100)):0;
+ const el=document.getElementById('tickerTrack');
+ if(el){
+   el.innerHTML=`💰 Income Rp ${income.toLocaleString('id-ID')} • 📉 Expense Rp ${expense.toLocaleString('id-ID')} • 📈 Net Rp ${net.toLocaleString('id-ID')} • 🎯 Goal ${pct}% • 🚀 NEXA ONLINE`;
+ }
+}
+
+setInterval(updateTicker,2000);
+updateTicker();
+
+
+function updateGoalRing(){
+ const target=Number(localStorage.getItem('nexa_goal')||0);
+ const pct=target?Math.min(100,Math.round((saldo/target)*100)):0;
+ const ring=document.getElementById('goalRing');
+ const txt=document.getElementById('goalRingText');
+ if(ring){ ring.style.setProperty('--goal', pct+'%'); }
+ if(txt){ txt.innerText=pct+'%'; }
+}
+setInterval(updateGoalRing,1000);
+
+
+function safeLoad(key,fallback){
+ try{return JSON.parse(localStorage.getItem(key)||fallback);}
+ catch(e){return JSON.parse(fallback);}
+}
+
+function showSaved(){
+ const el=document.getElementById('saveIndicator');
+ if(!el) return;
+ el.innerHTML='💾 Saving...';
+ setTimeout(()=>el.innerHTML='✅ Saved',600);
+}
+
+/* removed legacy alias _oldAdd */
+addTransaction=function(type,amount){
+ const wallet=(document.getElementById('walletType')?.value)||'Cash';
+ transactions.unshift({
+   id:Date.now(),
+   isoDate:new Date().toISOString(),
+   date:new Date().toLocaleString('id-ID'),
+   name:(document.getElementById('txName')?.value||'Tanpa Nama'),
+   category:(document.getElementById('txCategory')?.value||'Lainnya'),
+   wallet,type,amount
+ });
+ localStorage.setItem('nexa_transactions',JSON.stringify(transactions));
+ showSaved();
+ updateWalletUI?.();
+ render?.();updateChart?.();renderTransactions?.();
+}
+
+const oldRenderTx=renderTransactions;
+renderTransactions=function(){
+ oldRenderTx();
+ const rows=document.getElementById('txRows');
+ if(!rows) return;
+ [...rows.children].forEach((r,i)=>{
+   const t=filteredTransactions()[i];
+   if(!t) return;
+   const c=r.children;
+   if(c.length>=4){
+      c[0].innerHTML=t.date+'<br><small>'+ (t.category||'-') +'</small>';
+      c[1].innerHTML=(t.name||'-')+'<br><small>'+(t.wallet||'-')+'</small>';
+   }
+ });
+}
+
+</script>
+</body>
+</html>
